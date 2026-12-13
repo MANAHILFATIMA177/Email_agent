@@ -1,0 +1,16 @@
+fastapi
+uvicorn
+pydantic-settings
+sqlalchemy
+google-genai
+google-api-python-client
+google-auth-httplib2
+google-auth-oauthlib
+# MCP SDK v2 renamed FastMCP -> MCPServer; this code targets v2.
+mcp>=2.3,<3
+# APScheduler 4.x is a different, unfinished API; stay on 3.x.
+apscheduler>=3.10,<4
+httpx
+pyyaml
+# Time zone database for Windows (zoneinfo has none built in there).
+tzdata

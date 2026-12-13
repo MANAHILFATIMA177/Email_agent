@@ -1,0 +1,18 @@
+# Linux without Docker. Edit the paths and user, then:
+#   sudo cp deploy/email-agent.service /etc/systemd/system/
+#   sudo systemctl daemon-reload && sudo systemctl enable --now email-agent
+#   journalctl -u email-agent -f
+[Unit]
+Description=Email triage agent
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+User=YOUR_USER
+WorkingDirectory=/home/YOUR_USER/email-agent
+ExecStart=/home/YOUR_USER/email-agent/venv/bin/uvicorn app.main:app --host 127.0.0.1 --port 8000
+Restart=always
+RestartSec=10
+
+[Install]
+WantedBy=multi-user.target

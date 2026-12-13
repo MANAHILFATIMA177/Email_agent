@@ -1,0 +1,14 @@
+services:
+  email-agent:
+    build: .
+    restart: unless-stopped        # starts with the machine, restarts after a crash
+    env_file: .env
+    environment:                   # inside the container the data folder is /data
+      DATABASE_URL: sqlite:////data/emailagent.db
+      TOKEN_FILE: /data/token.json
+      CREDENTIALS_FILE: /data/credentials.json
+      RULES_FILE: /data/rules.yaml
+    volumes:
+      - ./data:/data
+    ports:
+      - "127.0.0.1:8000:8000"      # only this computer can reach it. Do not widen without API_TOKEN.

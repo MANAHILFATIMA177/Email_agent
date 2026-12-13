@@ -1,0 +1,16 @@
+# Copy to rules.yaml (or data/rules.yaml for Docker). Changes apply on the next run,
+# no restart needed. A bare domain ("company.com") means "anyone at that domain".
+
+# People you never want buried: never "ignore", urgency is at least 3.
+vip_senders:
+  - boss@company.com
+  - "*@myuniversity.edu.pk"
+
+# Known noise: skipped WITHOUT calling the LLM (saves free-tier quota).
+ignore_senders:
+  - noreply@somestore.com
+  - "*@marketing.example.com"
+
+# true = any mail with an unsubscribe header is auto-ignored (VIPs excepted).
+# Off by default because receipts and bank mails often have one too.
+skip_bulk_mail: false

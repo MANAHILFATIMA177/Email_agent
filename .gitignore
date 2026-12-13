@@ -1,0 +1,9 @@
+venv/
+.env
+credentials.json
+token.json
+*.db
+__pycache__/
+data/
+rules.yaml
+.pytest_cache/

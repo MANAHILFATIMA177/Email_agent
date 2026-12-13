@@ -1,0 +1,10 @@
+venv/
+.venv/
+data/
+.env
+credentials.json
+token.json
+*.db
+__pycache__/
+tests/
+.pytest_cache/
